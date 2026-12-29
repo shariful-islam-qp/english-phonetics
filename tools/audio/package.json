@@ -1,0 +1,7 @@
+{
+  "name": "sound-blocks-audio",
+  "private": true,
+  "type": "module",
+  "description": "Makes the voice clips. Kept apart so the app itself stays small.",
+  "dependencies": { "kokoro-js": "1.2.1", "@huggingface/transformers": "^3.5.1" }
+}
