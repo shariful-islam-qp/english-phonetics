@@ -113,3 +113,4 @@ export function wav(x) {
   x.forEach((v, i) => b.writeInt16LE(Math.round(v * 32767), 44 + i * 2));
   return b;
 }
+export const stretch = (x, ratio) => warp(x, x.length * ratio | 0, (o) => o / ratio);

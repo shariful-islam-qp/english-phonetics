@@ -40,6 +40,9 @@ fieldset.prefix legend { color: var(--pre); }
 .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; }
 .chips button { padding: 0 0 4px; font-size: 2rem; line-height: 1; min-height: 64px; }
 .chips [aria-pressed=true] { border-color: currentColor; }
+.groups { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+.groups button { padding: 0 0 4px; font-size: 1.5rem; line-height: 1; min-height: 48px; border-radius: 999px; }
+.groups [aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
 .cards button { display: flex; flex-direction: column; align-items: center; padding: 8px 4px; font-size: 1.3rem; }
@@ -59,6 +62,7 @@ fieldset.prefix legend { color: var(--pre); }
   .stage { padding: 6px 10px 8px; } .ipa { margin: 4px 0; } .feedback { margin-top: 4px; font-size: 1.05rem; }
   .pickers { grid-template-columns: 1fr; gap: 8px; margin-top: 8px; } legend { padding-bottom: 4px; font-size: 1rem; }
   .chips { grid-template-columns: repeat(6, 1fr); gap: 6px; } .chips button { min-height: 52px; font-size: 1.7rem; }
+  .phonetic .chips { grid-template-columns: repeat(5, 1fr); } .phonetic .chips button { font-size: 1.45rem; }
   .picture { font-size: 3.8rem; } .block { min-width: 92px; height: 92px; font-size: 3.6rem; }
   .actions button { padding: 8px 12px; } header { justify-content: center; }
   nav { width: 100%; justify-content: center; } nav button { padding: 6px 8px; font-size: .95rem; }

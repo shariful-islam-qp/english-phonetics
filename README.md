@@ -23,6 +23,6 @@ Edit `src/data/words.js` (and `src/data/sounds.js` for a new prefix or phonetic)
 ## Notes
 
 - "Say it" uses the browser's speech recognition. Some browsers, including Chrome, may send the child's recording to their own servers.
-- The voice is [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (`af_heart`, Apache 2.0). `npm run audio` makes every clip and lists words a speech recogniser did not understand, so you know which ones to listen to.
+- The voice is [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (`af_heart`, Apache 2.0), changed to sound like a little girl in `tools/audio/child.js` (raise `PITCH` for a younger voice). `npm run audio` makes every clip and lists words a speech recogniser did not understand, so you know which ones to listen to.
 - `archive/full-version.zip` is the earlier, larger version (39 sounds, 1,374 words). It is not part of the app.
 # english-phonetics

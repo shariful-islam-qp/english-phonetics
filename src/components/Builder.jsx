@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { phonetics } from '../data/sounds.js';
+import { phoneticGroups } from '../data/sounds.js';
 import { ipaOf, keyOf, prefixesFor, prefixLetters, soundClip, spellingOf, withPhonetic, wordFor, wordsWith } from '../logic.js';
 import { useSpeech } from '../useSpeech.js';
 
 export default function Builder({ hidden, play }) {
   const [build, setBuild] = useState({ prefix: '', phonetic: 'at' });
+  const [group, setGroup] = useState(phoneticGroups[0]);
   const [lit, setLit] = useState(''); // the block being sounded out
   const { prefix, phonetic } = build;
   const word = wordFor(build);
@@ -61,8 +62,13 @@ export default function Builder({ hidden, play }) {
         </fieldset>
         <fieldset className="phonetic">
           <legend>Pick a sound</legend>
+          <div className="groups" role="group" aria-label="Sounds that start with">
+            {phoneticGroups.map((g) => (
+              <button key={g.letter} aria-pressed={group === g} onClick={() => setGroup(g)}>{g.letter}</button>
+            ))}
+          </div>
           <div className="chips">
-            {phonetics.map(({ id }) => (
+            {group.phonetics.map(({ id }) => (
               <button key={id} aria-pressed={phonetic === id} onClick={() => show(withPhonetic(build, id))}>{id}</button>
             ))}
           </div>
