@@ -1,6 +1,6 @@
 // Pure functions: no DOM, no audio. Shared by the app, the audio tool and the tests.
 // A "build" is { prefix, phonetic }; prefix may be ''. There is never anything after the phonetic.
-import { phonetics, prefixes, alphabet, letterGroups } from './data/sounds.js';
+import { phonetics, prefixes, alphabet, letterGroups, vowelTeams } from './data/sounds.js';
 import { words } from './data/words.js';
 
 const phoneticById = new Map(phonetics.map((s) => [s.id, s]));
@@ -34,7 +34,7 @@ export const letterClips = (s) => [
 
 // Every audio file the app can ask for.
 export const allClipNames = () => [...new Set([
-  ...[...alphabet, ...letterGroups].flatMap(letterClips),
+  ...[...alphabet, ...letterGroups, ...vowelTeams].flatMap(letterClips),
   ...phonetics.map((p) => keyOf({ prefix: '', phonetic: p.id })),
   ...words.map(keyOf),
 ])];

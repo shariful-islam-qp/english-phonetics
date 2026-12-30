@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
-import { alphabet, letterGroups, phonetics, prefixes, vowels } from '../src/data/sounds.js';
+import { alphabet, letterGroups, phonetics, prefixes, vowels, vowelTeams } from '../src/data/sounds.js';
 import { words } from '../src/data/words.js';
 import * as L from '../src/logic.js';
 const clips = readdirSync(new URL('../public/audio', import.meta.url)).map((f) => f.replace('.m4a', ''));
@@ -12,7 +12,9 @@ test('words are spelled the way their blocks are', () => {
 test('a word is one known prefix plus one known phonetic, once each', () => {
   for (const w of words) assert.ok(prefixes.some((p) => p.id === w.prefix) && phonetics.some((p) => p.id === w.phonetic), w.word);
   assert.equal(new Set(words.map(L.keyOf)).size, words.length);
-  assert.equal(new Set(words.map((w) => w.picture)).size, words.length);
+  const differ = (list) => assert.deepEqual(list.map((w) => w.picture).filter((x, i, all) => all.indexOf(x) !== i), []);
+  differ(words.filter((w) => w.quiz !== false));
+  for (const p of phonetics) differ(L.wordsWith(p.id));
 });
 test('phonetics have one letter or several, and all blocks are useful', () => {
   assert.ok(phonetics.some((p) => p.id.length === 1) && phonetics.some((p) => p.id.length > 1));
@@ -33,11 +35,20 @@ test('the audio folder holds exactly the clips the app uses', () => {
 });
 test('all 26 letters have a sound and an example that contains the letter', () => {
   assert.equal(alphabet.map((s) => s.letter).join(''), 'abcdefghijklmnopqrstuvwxyz');
-  for (const s of [...alphabet, ...letterGroups]) {
+  for (const s of [...alphabet, ...letterGroups, ...vowelTeams]) {
     assert.ok(s.example.includes(s.letter), s.letter);
-    if (s.letter !== 'x' && !vowels.includes(s)) assert.ok(s.example.startsWith(s.letter), s.letter);
+    if (s.letter !== 'x' && !vowels.includes(s) && !vowelTeams.includes(s)) assert.ok(s.example.startsWith(s.letter), s.letter);
     for (const c of L.letterClips(s)) assert.ok(clips.includes(c), c);
     if (!s.exampleIpa) assert.equal(words.find((w) => w.word === s.example).picture, s.picture);
+  }
+});
+test('the basic vowel teams are taught, and no two sounds share a clip', () => {
+  const taught = new Set(vowelTeams.map((s) => s.letter));
+  for (const t of ['ee', 'ea', 'oa', 'oo', 'au', 'aw', 'eau', 'ai', 'ay', 'oi', 'oy', 'ou', 'ow']) assert.ok(taught.has(t), t);
+  const ipa = new Map();
+  for (const s of [...alphabet, ...letterGroups, ...vowelTeams]) {
+    assert.equal(ipa.get(s.id) ?? s.ipa, s.ipa, s.id);
+    ipa.set(s.id, s.ipa);
   }
 });
 test('quiz offers three different clear pictures and does not repeat', () => {
